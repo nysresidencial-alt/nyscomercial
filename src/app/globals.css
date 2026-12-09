@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-nys-black: #111315;
+  --color-nys-graphite: #24282C;
+  --color-nys-charcoal: #181B1F;
+  --color-nys-ivory: #F2F1ED;
+  --color-nys-ivory-soft: #E8E6E0;
+  --color-nys-red: #CE1156;
+  --color-nys-red-bright: #E50046;
+  --color-nys-gray: #92979D;
+  --color-nys-muted: #62676E;
+
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --nys-black: #111315;
+  --nys-graphite: #24282C;
+  --nys-ivory: #F2F1ED;
+  --nys-red: #CE1156;
+  --nys-red-bright: #E50046;
+  --nys-gray: #92979D;
+}
+
+html {
+  background-color: var(--nys-black);
+  color: var(--nys-ivory);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  background-color: var(--nys-black);
+  color: var(--nys-ivory);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--nys-red);
+  color: var(--nys-ivory);
+}
+
+/* Focus-visible architectural ring */
+:focus-visible {
+  outline: 2px solid var(--nys-red);
+  outline-offset: 3px;
+}
+
+/* Editorial typography helpers */
+.font-display {
+  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+}
+
+/* Animated editorial link underline */
+.editorial-underline {
+  position: relative;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-underline:hover::after,
+.editorial-underline:focus-visible::after,
+.editorial-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Smooth infinite marquee for Clients */
+@keyframes nys-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-nys-marquee {
+  display: flex;
+  width: max-content;
+  animation: nys-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-nys-marquee[data-paused="true"],
+.marquee-wrapper:hover .animate-nys-marquee,
+.marquee-wrapper:focus-within .animate-nys-marquee {
+  animation-play-state: paused;
+}
+
+/* SplitText mask clipping */
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Lenis recommended rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-nys-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .editorial-underline::after {
+    transition: none;
+  }
+}
