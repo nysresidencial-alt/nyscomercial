@@ -270,7 +270,7 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      {/* Oficina Virtual modal — preserves existing external system https://archivos.nys.cl */}
+      {/* Oficina Virtual modal — links to NYS Oficina Virtual portal */}
       <AnimatePresence>
         {virtualOfficeOpen && (
           <motion.div
@@ -327,7 +327,7 @@ export function Header() {
                   className="inline-flex items-center justify-center gap-2.5 bg-[#CE1156] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2F1ED] hover:bg-[#E50046] transition-colors"
                 >
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Ingresar a archivos.nys.cl</span>
+                  <span>Ingresar a Oficina Virtual</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 

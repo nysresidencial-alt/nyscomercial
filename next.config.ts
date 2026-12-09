@@ -58,7 +58,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/index.php/oficina-virtual",
-        destination: "https://archivos.nys.cl",
+        destination: "https://www.nysresidencial.cl/oficina-virtual/login",
         permanent: false,
       },
     ];

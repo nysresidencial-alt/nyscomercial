@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
   tagline: "Buscar la mejor opción es nuestro compromiso.",
   foundedYear: 1999,
   url: "https://www.nys.cl",
-  oficinaVirtualUrl: "https://archivos.nys.cl",
+  oficinaVirtualUrl: "https://www.nysresidencial.cl/oficina-virtual/login",
   residencialUrl: "https://www.nysresidencial.cl",
   contact: {
     address: "1 Sur 885, 3er piso",
